@@ -1,0 +1,207 @@
+/* Custom Redesigned Styles for Sri Sai Datta PG */
+
+/* General Setup and Custom Variables */
+:root {
+  --blush-accent: #db2777; /* Rose Pink */
+  --blush-dark: #be185d; /* Dark Rose */
+  --blush-light: #ffd0d6; /* Softer Rose */
+  --cream-bg: #fffdfc;
+}
+
+body {
+  background-color: var(--cream-bg);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Smooth theme transitions, no flashing */
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+              color 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+              border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Offset all target sections for the sticky header */
+section {
+  scroll-margin-top: 90px;
+}
+
+/* Scroll Reveal animation base classes */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect user requests for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-bounce-subtle, .floating-whatsapp, .animate-pulse {
+    animation: none !important;
+  }
+}
+
+/* Custom Rose-gold themed Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fffcf5;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #0f0709;
+}
+::-webkit-scrollbar-thumb {
+  background: #fca2b4;
+  border-radius: 9999px;
+  border: 2px solid #fffcf5;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #831843;
+  border-color: #0f0709;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--blush-accent);
+}
+
+/* Floating WhatsApp Button Pulse Animation */
+@keyframes pulse-subtle {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.4), 0 8px 10px -6px rgba(16, 185, 129, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 20px 30px -5px rgba(16, 185, 129, 0.5), 0 10px 15px -5px rgba(16, 185, 129, 0.4);
+  }
+}
+
+.floating-whatsapp {
+  animation: pulse-subtle 3.5s infinite ease-in-out;
+}
+
+/* Bounce CTA animation */
+@keyframes bounce-subtle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-bounce-subtle {
+  animation: bounce-subtle 4s infinite ease-in-out;
+}
+
+/* Lightbox Animation */
+@keyframes zoom-in {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-zoom-in {
+  animation: zoom-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Entry Animation */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Header scrolled styling */
+header.header-scrolled {
+  padding-top: 0.4rem !important;
+  padding-bottom: 0.4rem !important;
+  box-shadow: 0 4px 20px -2px rgba(219, 39, 119, 0.05) !important;
+  border-bottom: 1px solid rgba(219, 39, 119, 0.05) !important;
+}
+
+.dark header.header-scrolled {
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4) !important;
+  border-bottom: 1px solid rgba(219, 39, 119, 0.1) !important;
+}
+
+/* Desktop navigation line hover */
+@media (min-width: 1024px) {
+  nav a {
+    position: relative;
+  }
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--blush-accent);
+    transition: width 0.22s ease, left 0.22s ease;
+  }
+  nav a:hover::after {
+    width: 100%;
+    left: 0;
+  }
+}
+
+/* Polished micro hover lifts for interactive components */
+button, a.bg-blush-600, a.bg-emerald-500, a.bg-white {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+              box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+              background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Room Cards Hover Glow */
+.group:hover {
+  border-color: #db2777 !important;
+  box-shadow: 0 15px 30px -10px rgba(219, 39, 119, 0.08);
+}
+.dark .group:hover {
+  border-color: #f46b89 !important;
+  box-shadow: 0 15px 30px -10px rgba(244, 107, 137, 0.12);
+}
+
+/* Facility Cards Hover Glow */
+#facilities .group:hover {
+  box-shadow: 0 10px 25px -5px rgba(219, 39, 119, 0.05), 
+              0 8px 10px -6px rgba(219, 39, 119, 0.05);
+  border-color: #ffcbd4;
+}
+
+.dark #facilities .group:hover {
+  box-shadow: 0 10px 25px -5px rgba(244, 107, 137, 0.08);
+  border-color: #db2777;
+}
+
+/* FAQ Accordion hover styling */
+.faq-btn:hover {
+  background-color: rgba(219, 39, 119, 0.02);
+}
+.dark .faq-btn:hover {
+  background-color: rgba(244, 107, 137, 0.04);
+}
